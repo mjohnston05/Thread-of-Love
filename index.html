@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#12141f">
+  <meta name="description" content="Explore a maze of love, danger, suspicion, and shame in a game inspired by Mary Wroth's Sonnet 77.">
+  <title>The Thread of Love</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game-data.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><p class="eyebrow">A maze inspired by Mary Wroth's Sonnet 77</p><h1>The Thread of Love</h1></div>
+      <button id="fullscreen" class="page-button" type="button">Full screen</button>
+    </header>
+    <div class="controls" aria-label="Game controls"><span><kbd>WASD</kbd> Move</span><span><kbd>E</kbd> Interact</span><span><kbd>F</kbd> Use</span><span><kbd>Q</kbd> Pause</span></div>
+    <section id="game-shell" aria-label="The Thread of Love game">
+      <div id="stage">
+        <canvas id="game" width="912" height="956" tabindex="0" aria-label="Maze game. Use WASD to move, E to answer obstacle questions, F to collect the key or unlock the exit, and Q to pause."></canvas>
+        <div id="dialog" role="dialog" aria-modal="true" aria-label="Loading game">
+          <canvas id="dialog-art" width="720" height="540" aria-hidden="true"></canvas>
+          <div id="dialog-buttons"></div>
+          <p id="dialog-description" class="sr-only"></p>
+        </div>
+        <p id="loading" role="status">Lighting the torch…</p>
+        <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+      </div>
+      <div class="touch-controls" aria-label="Touch controls">
+        <div class="dpad"><button data-move="w" aria-label="Move up">↑</button><button data-move="a" aria-label="Move left">←</button><button data-move="s" aria-label="Move down">↓</button><button data-move="d" aria-label="Move right">→</button></div>
+        <div class="actions"><button data-action="e">E · Interact</button><button data-action="f">F · Use</button><button data-action="q">Q · Pause</button></div>
+      </div>
+    </section>
+    <footer><p>Every direction has its trials. Keep moving, face the questions, and follow the thread of love.</p><p class="small">A British Literature class project · Based on <cite>Pamphilia to Amphilanthus</cite>, Sonnet 77</p></footer>
+  </main>
+  <noscript>This game needs JavaScript enabled in your browser.</noscript>
+</body>
+</html>
