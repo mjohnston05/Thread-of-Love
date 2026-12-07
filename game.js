@@ -1,6 +1,7 @@
 'use strict';
 (async()=>{
   const D=MAZE_DATA,canvas=document.querySelector('#game'),ctx=canvas.getContext('2d'),dialog=document.querySelector('#dialog'),art=document.querySelector('#dialog-art'),dc=art.getContext('2d'),buttons=document.querySelector('#dialog-buttons');
+  const TORCH_HAND_OFFSETS={"down":[[6,-9],[6,-8],[6,-9],[6,-10]],"left":[[3,-8],[3,-9],[3,-8],[4,-9]],"right":[[-3,-8],[-4,-9],[-3,-8],[-5,-8]],"up":[[6,-8],[6,-8],[6,-8],[5,-9]]};
   const W=912,H=956,assets={},cache=new Map();ctx.imageSmoothingEnabled=false;dc.imageSmoothingEnabled=false;
   function makeCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
   function lines(text,width,scale){const max=Math.max(1,Math.floor(width/(6*scale))),result=[];for(const paragraph of text.toUpperCase().replace(/[’‘]/g,"'").replace(/[—–]/g,'-').split('\n')){let line='';for(const word of paragraph.split(/\s+/)){if(line&&line.length+word.length+1>max){result.push(line);line='';}if(word.length>max){if(line){result.push(line);line='';}for(let i=0;i<word.length;i+=max)result.push(word.slice(i,i+max));}else line+=(line?' ':'')+word;}result.push(line);}return result;}
@@ -51,7 +52,8 @@
     if(!engine.exitOpen){imageCenter(assets['door-wall'],engine.exitX+24,engine.exitY);if(engine.lockDiscovered)imageCenter(assets.lock,engine.exitX+24,engine.exitY);}
     const brightness=engine.limited?engine.brightness:1;ctx.fillStyle=`rgba(0,0,0,${1-brightness})`;ctx.fillRect(0,0,W,W);
     const f=engine.walking?Math.floor(engine.animation/.11)%4:0;imageCenter(sprites[engine.facing+'_'+f+'_'+Math.round(brightness*32)],engine.x,engine.y-5);
-    const tx=engine.x+10,ty=engine.y-6,sway=1.4*Math.sin(elapsed*10+tx),color=rgb=>'#'+rgb.map(v=>Math.round(v*brightness).toString(16).padStart(2,'0')).join('');
+    const [handDX,handDY]=TORCH_HAND_OFFSETS[engine.facing][f];
+    const tx=engine.x+handDX,ty=engine.y+handDY,sway=1.4*Math.sin(elapsed*10+tx),color=rgb=>'#'+rgb.map(v=>Math.round(v*brightness).toString(16).padStart(2,'0')).join('');
     polygon(ctx,[[tx-2,ty+3],[tx+2,ty+3],[tx+2,ty+13],[tx-2,ty+13]],color([128,80,42]));polygon(ctx,[[tx-3,ty+3],[tx-3,ty-2],[tx+sway,ty-12],[tx+3,ty-2],[tx+3,ty+3]],color([255,114,13]));polygon(ctx,[[tx-2,ty+2],[tx,ty-6],[tx+2,ty+2]],color([255,230,160]));
     if(!engine.modal){const o=engine.nearObstacle();if(o)pixelText(ctx,'Press E to interact',Math.max(8,Math.min(W-248,o.x-120)),Math.max(8,o.y-48),240,2,'#ffe6a2');if(engine.nearKey())pixelText(ctx,'Press F to pick up key',Math.max(8,Math.min(W-296,engine.keyX-144)),engine.keyY-48,288,2,'#ffe6a2');if(engine.hasKey&&!engine.exitOpen&&engine.nearDoor())pixelText(ctx,'Press F to unlock',Math.max(8,Math.min(W-272,engine.exitX+24-132)),engine.exitY+(engine.exitDirection===1?-57:32),264,2,'#ffe6a2');}
     ctx.drawImage(assets.floor,0,W,W,44,0,W,W,44);for(let i=0;i<5;i++)ctx.drawImage(i<engine.health?assets.heart:assets['empty-heart'],20+i*35,W+10);if(engine.hasKey)pixelText(ctx,'Key: Found',218,W+15,240,2,'#ffe6a2','left');pixelText(ctx,'Obstacles cleared: '+engine.solved.size+'/20',W-380,W+15,360,2,'#f6edf1');
