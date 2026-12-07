@@ -76,7 +76,7 @@
     function text(y,t,scale=2,color='#d2e1ef'){description+=t+' ';pixelText(dc,t,40,y,width-80,scale,color);}
     function title(t){text(38,t,3,'#ffe6a2');dialog.setAttribute('aria-label',t);}
     if(m.type==='start'){
-      title('The Thread of Love');text(82,"Mary Wroth's Sonnet 77");text(145,'Every direction has its trials.',2,'#fff6de');text(185,'Explore the maze. Answer questions to clear obstacles. Find a key, then follow the glowing thread to escape.');text(265,'Keep moving: standing still lets your light fade.');text(328,'WASD:move   E:interact   F:use   Q:pause');button('Enter the labyrinth [Space]',116,430,488,50,()=>engine.newRun());
+      title('The Thread of Love');text(82,"Mary Wroth's Sonnet 77");text(145,'Every direction has its trials.',2,'#fff6de');text(185,'Explore the maze. Answer questions to clear obstacles. Find a key, then follow the glowing thread to escape.');text(265,'Keep moving: standing still lets your light fade.');text(328,'WASD:move     E:interact     F:use     Q:pause');button('Enter the labyrinth [Space]',116,430,488,50,()=>engine.newRun());
     }else if(m.type==='pause'){
       title('Paused');button('Resume [Q]',90,138,420,48,()=>engine.togglePause());button('Restart',90,202,420,48,()=>engine.newRun());button('Showcase mode: '+(engine.showcase?'On':'Off'),90,266,420,48,()=>engine.toggleShowcase());
     }else if(m.type==='thought'){
